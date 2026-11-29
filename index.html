@@ -3,535 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="description" content="Portafolio académico de Aaron Emanuel González Díaz (Aaron5321) para CNO IV - Seguridad Informática">
 <meta name="author" content="Aaron Emanuel González Díaz">
-
 <title>Portafolio | CNO IV - Seguridad Informática</title>
 
 <style>
 :root{
   --bg:#0b0f14;
   --card:#111720;
+  --card-2:#0d1219;
   --line:#202934;
+  --line-2:#33404d;
   --text:#f3f4f6;
   --muted:#9ca3af;
   --green:#4ade80;
+  --green-2:#86efac;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
   font-family:Inter,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
   line-height:1.6;
 }
+.container{width:min(92%,1050px);margin:auto}
+a{color:inherit;text-decoration:none}
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-.container{
-  width:min(92%,1050px);
-  margin:auto;
-}
-
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(11,15,20,.95);
+  position:sticky;top:0;z-index:20;
   border-bottom:1px solid var(--line);
-  backdrop-filter:blur(10px);
+  background:rgba(11,15,20,.92);
+  backdrop-filter:blur(8px);
 }
-
 .header{
   min-height:80px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  padding:10px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
 }
+.brand small{display:block;color:var(--green);font:600 .68rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.brand strong{display:block;font-size:.95rem}
+.brand span{display:block;color:var(--muted);font-size:.7rem}
 
-.brand small{
-  display:block;
-  color:var(--green);
-  font:600 .68rem monospace;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-
-.brand strong{
-  display:block;
-  font-size:.95rem;
-}
-
-.brand span{
-  display:block;
-  color:var(--muted);
-  font-size:.7rem;
-}
-
-/* =========================
-   NAV
-========================= */
-
-nav ul{
-  display:flex;
-  gap:4px;
-  list-style:none;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-}
-
-nav li{
-  position:relative;
-}
-
-nav a{
-  display:block;
-  padding:7px 10px;
-  color:var(--muted);
-  font-size:.75rem;
-  border-radius:6px;
-  transition:.2s;
-}
-
-nav a:hover{
-  color:var(--text);
-  background:#161d27;
-}
-
-/* MENUS DESPLEGABLES */
-
-.dropdown > a::after{
-  content:" ▾";
-  color:var(--green);
-  font-size:.65rem;
-}
-
+nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;justify-content:flex-end}
+nav li{position:relative}
+nav a{display:block;padding:7px 10px;color:var(--muted);font-size:.75rem;border-radius:6px;transition:.2s}
+nav a:hover,nav a[aria-current="page"]{color:var(--text);background:#161d27}
+.dropdown > a::after{content:" ▾";color:var(--green);font-size:.65rem}
 .dropdown-menu{
-  position:absolute;
-  top:100%;
-  right:0;
-  min-width:170px;
-  padding:7px;
-  margin-top:5px;
-  background:#111720;
-  border:1px solid var(--line);
-  border-radius:9px;
+  position:absolute;top:100%;right:0;min-width:170px;padding:7px;margin-top:5px;
+  background:#111720;border:1px solid var(--line);border-radius:9px;
   box-shadow:0 10px 30px rgba(0,0,0,.35);
-
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(-5px);
-  transition:.2s;
+  opacity:0;visibility:hidden;transform:translateY(-5px);transition:.2s;
 }
+.dropdown-menu li{width:100%}
+.dropdown-menu a{padding:9px 11px;white-space:nowrap}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
 
-.dropdown-menu li{
-  width:100%;
-}
+/* HERO */
+main{padding:0}
+.heading{margin-bottom:34px}
+.heading small,.section-label{color:var(--green);font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.heading h1{margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.1}
+.heading h1 span{color:var(--green)}
+.heading p{max-width:720px;color:var(--muted);font-size:.95rem}
 
-.dropdown-menu a{
-  padding:9px 11px;
-  white-space:nowrap;
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 46px}
+.stat{padding:16px 18px;background:var(--card-2);border:1px solid var(--line);border-radius:10px}
+.stat strong{display:block;font-size:1.5rem;line-height:1.2;color:var(--text)}
+.stat span{color:var(--muted);font-size:.75rem}
 
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu{
-  opacity:1;
-  visibility:visible;
-  transform:translateY(0);
-}
+.section-label{display:block;margin-bottom:14px}
 
-/* =========================
-   MAIN
-========================= */
-
-main{
-  padding-bottom:60px;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero{
-  padding:100px 0 80px;
-  border-bottom:1px solid var(--line);
-}
-
-.hero small{
-  color:var(--green);
-  font:600 .72rem monospace;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-}
-
-.hero h1{
-  max-width:800px;
-  margin:14px 0 18px;
-  font-size:clamp(2.4rem,6vw,4.4rem);
-  line-height:1.05;
-  letter-spacing:-.04em;
-}
-
-.hero h1 span{
-  color:var(--green);
-}
-
-.hero p{
-  max-width:760px;
-  color:var(--muted);
-  font-size:1rem;
-}
-
-/* =========================
-   SECTIONS
-========================= */
-
-.section{
-  padding:70px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.heading{
-  margin-bottom:30px;
-}
-
-.heading small{
-  color:var(--green);
-  font:600 .68rem monospace;
-}
-
-.heading h2{
-  margin:5px 0;
-  font-size:1.8rem;
-}
-
-.heading p{
-  color:var(--muted);
-  font-size:.9rem;
-}
-
-/* =========================
-   INFORMACION PERSONAL
-========================= */
-
-.personal-section{
-  background:#0d1219;
-}
-
-.personal-grid{
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  gap:20px;
-}
-
-.personal-main{
-  padding:30px;
+/* TARJETAS */
+.project,.activity{
+  position:relative;
   background:var(--card);
-  border:1px solid #2a3542;
+  border:1px solid var(--line);
   border-radius:14px;
+  transition:border-color .2s,transform .2s;
+}
+.project:hover,.activity:hover{border-color:var(--line-2);transform:translateY(-2px)}
+
+.project{
+  padding:32px;margin-bottom:46px;overflow:hidden;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(74,222,128,.10),transparent 45%),
+    var(--card);
+  border-color:#2b4636;
+}
+.project::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);
 }
 
-.personal-main h3{
-  font-size:1.3rem;
-  margin-bottom:12px;
+.badge{
+  display:inline-block;padding:4px 9px;margin-bottom:14px;
+  border:1px solid #31543d;border-radius:6px;
+  color:var(--green);font:600 .65rem monospace;text-transform:uppercase;letter-spacing:.06em;
+}
+.project h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin-bottom:10px}
+.project p{max-width:720px;color:var(--muted);font-size:.9rem}
+
+.activities{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.activity{padding:26px;display:flex;flex-direction:column}
+.activity-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.num{
+  width:54px;height:54px;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#161d27;border:1px solid var(--line);border-radius:10px;
+  color:var(--green);font:700 1.05rem monospace;line-height:1;
+}
+.num small{font:600 .55rem monospace;color:var(--muted);margin-bottom:3px;letter-spacing:.06em}
+.activity h3{font-size:1.08rem;line-height:1.3}
+.activity p{color:var(--muted);font-size:.85rem;flex-grow:1}
+.activities .activity:last-child:nth-child(odd){grid-column:1/-1}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;color:#cbd5e1;font-size:.68rem}
+
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.button{display:inline-block;padding:10px 16px;border-radius:8px;font-size:.78rem;font-weight:700;transition:.2s}
+.button-primary{background:var(--green);color:#08110b}
+.button-primary:hover{background:var(--green-2)}
+.button-secondary{background:#161d27;border:1px solid var(--line);color:var(--text)}
+.button-secondary:hover{border-color:var(--line-2)}
+
+.back{margin-top:40px}
+.back a{display:inline-block;padding:11px 18px;background:#161d27;border:1px solid var(--line);color:var(--text);border-radius:8px;font-weight:700;font-size:.82rem;transition:.2s}
+.back a:hover{border-color:var(--green);color:var(--green)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.72rem}
+footer div+div{margin-top:4px}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  header{position:static}
+  .header{flex-direction:column;align-items:flex-start;padding:15px 0}
+  nav ul{justify-content:flex-start}
+  main{padding:46px 0 60px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:1.2rem}
+  .activities{grid-template-columns:1fr}
+  .project{padding:24px}
+  .activity{padding:22px}
+  .buttons{flex-direction:column}
+  .button{width:100%;text-align:center}
 }
 
-.personal-main p{
-  color:var(--muted);
-  font-size:.92rem;
+/* ===== INICIO ===== */
+section{scroll-margin-top:90px}
+.hero{position:relative;padding:90px 0 70px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(74,222,128,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.05) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(74,222,128,.14),transparent 65%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.hero small{color:var(--green);font:600 .72rem monospace;text-transform:uppercase;letter-spacing:.1em}
+.hero h1{margin:12px 0 18px;font-size:clamp(2.5rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.02em}
+.hero h1 span{display:block;color:var(--green)}
+.hero p{max-width:600px;color:var(--muted);font-size:1rem}
+.hero p strong{color:var(--text)}
+.hero .buttons{margin-top:28px}
+.terminal{background:#0a0e13;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;font:500 .8rem/1.75 monospace}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#111720;border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#33404d}
+.term-bar i:first-child{background:#f87171}.term-bar i:nth-child(2){background:#facc15}.term-bar i:nth-child(3){background:var(--green)}
+.term-bar span{margin-left:8px;color:var(--muted);font-size:.7rem}
+.term-body{padding:18px 20px;color:#cbd5e1}
+.term-body .p{color:var(--green)}
+.term-body .c{color:var(--muted)}
+.cursor{display:inline-block;width:8px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--green);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.section{padding:76px 0;border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:0}
+.sec-head{margin-bottom:30px}
+.sec-head small{color:var(--green);font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.sec-head h2{margin:6px 0 6px;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+.sec-head p{color:var(--muted);font-size:.92rem}
+
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.qcard{position:relative;display:flex;flex-direction:column;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.qcard:hover{border-color:#2b4636;transform:translateY(-3px)}
+.qcard .qn{color:var(--green);font:700 .72rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.qcard h3{margin:8px 0 6px;font-size:1.05rem;line-height:1.3}
+.qcard p{color:var(--muted);font-size:.8rem;flex-grow:1}
+.qcard .go{margin-top:14px;color:var(--green);font-size:.78rem;font-weight:700}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.box{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.box h3{font-size:1.08rem;margin-bottom:10px}
+.box p{color:var(--muted);font-size:.9rem}
+.box p strong{color:var(--text)}
+.icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:#161d27;border:1px solid var(--line);border-radius:10px;color:var(--green);font:700 .85rem monospace}
+
+.profile{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.profile-main{display:flex;flex-direction:column;justify-content:center}
+.avatar{width:72px;height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border-radius:18px;background:linear-gradient(135deg,#22c55e,#14532d);color:#04120a;font:800 1.5rem Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(34,197,94,.25)}
+.profile-main h3{font-size:1.45rem;margin-bottom:12px}
+.profile-main p+p{margin-top:12px}
+.side{display:grid;gap:12px}
+.item{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.item small{display:block;color:var(--green);font:600 .62rem monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.item h3{font-size:.98rem}
+.item p{color:var(--muted);font-size:.8rem}
+
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tile small{display:block;color:var(--muted);font:600 .64rem monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.tile strong{font-size:.95rem}
+
+.badge-card{display:flex;align-items:center;gap:20px;padding:26px;background:radial-gradient(circle at 100% 0%,rgba(74,222,128,.10),transparent 50%),var(--card);border:1px solid #2b4636;border-radius:14px}
+.badge-icon{width:76px;height:76px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0d1219;border:2px solid var(--green);color:var(--green);font:800 1rem monospace;box-shadow:0 0 0 6px rgba(74,222,128,.08)}
+.badge-card h3{font-size:1.1rem}
+.badge-card p{color:var(--muted);font-size:.85rem}
+.done{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid #31543d;border-radius:6px;color:var(--green);font:600 .62rem monospace;text-transform:uppercase}
+
+.soon{padding:28px;border:1px dashed #33404d;border-radius:14px;background:var(--card-2)}
+.soon h3{font-size:1.05rem;margin-bottom:8px}
+.soon p{color:var(--muted);font-size:.88rem}
+
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.contact .box ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.contact .box li{color:var(--muted);font-size:.82rem;padding-left:18px;position:relative}
+.contact .box li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+form{display:grid;gap:14px}
+label{display:block;margin-bottom:6px;color:var(--muted);font:600 .68rem monospace;text-transform:uppercase;letter-spacing:.06em}
+input[type=text],input[type=email],textarea{width:100%;padding:12px 14px;background:#0d1219;border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+button[type=submit]{justify-self:start;padding:12px 22px;border:0;border-radius:8px;background:var(--green);color:#08110b;font:700 .85rem Inter,Arial,sans-serif;cursor:pointer;transition:.2s}
+button[type=submit]:hover{background:var(--green-2)}
+
+@media(max-width:900px){
+  .hero-grid,.profile,.contact{grid-template-columns:1fr}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .tech{grid-template-columns:repeat(2,1fr)}
 }
-
-.personal-main strong{
-  color:var(--text);
-}
-
-.personal-side{
-  display:grid;
-  gap:14px;
-}
-
-.personal-item{
-  padding:22px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-}
-
-.personal-item small{
-  color:var(--green);
-  font:600 .65rem monospace;
-  text-transform:uppercase;
-}
-
-.personal-item h3{
-  margin:4px 0;
-  font-size:1rem;
-}
-
-.personal-item p{
-  color:var(--muted);
-  font-size:.82rem;
-}
-
-/* =========================
-   GRID / CARDS
-========================= */
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-
-.card{
-  padding:26px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  transition:.2s;
-}
-
-.card:hover{
-  border-color:#33404d;
-  transform:translateY(-2px);
-}
-
-.card h3{
-  font-size:1rem;
-  margin-bottom:8px;
-}
-
-.card p{
-  color:var(--muted);
-  font-size:.86rem;
-}
-
-/* =========================
-   PROPOSITO Y ENFOQUE
-========================= */
-
-.academic-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-
-.academic-card{
-  padding:30px;
-  background:var(--card);
-  border:1px solid #2a3542;
-  border-radius:14px;
-}
-
-.academic-card:first-child{
-  border-color:#31543d;
-}
-
-.academic-card h3{
-  font-size:1.15rem;
-  margin-bottom:12px;
-}
-
-.academic-card p{
-  color:var(--muted);
-  font-size:.9rem;
-}
-
-/* =========================
-   INFO TECNICA
-========================= */
-
-.info{
-  display:grid;
-  gap:12px;
-}
-
-.row{
-  display:grid;
-  grid-template-columns:200px 1fr;
-  gap:20px;
-  padding-bottom:12px;
-  border-bottom:1px solid var(--line);
-  font-size:.82rem;
-}
-
-.row:last-child{
-  border:0;
-}
-
-.row span:first-child{
-  color:var(--muted);
-}
-
-.row span:last-child{
-  color:var(--text);
-}
-
-/* =========================
-   INSIGNIAS
-========================= */
-
-.badges-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.badge-card{
-  padding:20px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  gap:16px;
-}
-
-.badge-icon{
-  width:48px;
-  height:48px;
-  background:#161d27;
-  border:1px solid var(--line);
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--green);
-  font-weight:bold;
-  font-size:.85rem;
-  flex-shrink:0;
-}
-
-.badge-card p{
-  color:var(--muted);
-  font-size:.8rem;
-}
-
-/* =========================
-   CONTACTO
-========================= */
-
-.contact{
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:18px;
-}
-
-form{
-  display:grid;
-  gap:14px;
-}
-
-label{
-  display:block;
-  margin-bottom:5px;
-  color:var(--muted);
-  font-size:.75rem;
-}
-
-input,
-textarea{
-  width:100%;
-  padding:11px 12px;
-  background:#0b1017;
-  border:1px solid var(--line);
-  border-radius:8px;
-  color:var(--text);
-  outline:none;
-}
-
-input:focus,
-textarea:focus{
-  border-color:var(--green);
-}
-
-textarea{
-  min-height:130px;
-  resize:vertical;
-}
-
-button{
-  padding:11px 16px;
-  border:0;
-  border-radius:8px;
-  background:var(--green);
-  color:#08110b;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-
-button:hover{
-  background:#86efac;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-  padding:32px 0;
-  color:var(--muted);
-  font-size:.72rem;
-}
-
-footer div+div{
-  margin-top:4px;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:850px){
-
-  .header{
-    flex-direction:column;
-    align-items:flex-start;
-    padding:14px 0;
-  }
-
-  nav ul{
-    justify-content:flex-start;
-  }
-
-  .grid,
-  .contact,
-  .badges-grid,
-  .personal-grid,
-  .academic-grid{
-    grid-template-columns:1fr;
-  }
-
-  .row{
-    grid-template-columns:1fr;
-    gap:3px;
-  }
-
-  .dropdown-menu{
-    left:0;
-    right:auto;
-  }
+@media(max-width:560px){
+  .hero{padding:60px 0 50px}
+  .quick,.tech,.grid-2{grid-template-columns:1fr}
+  .section{padding:56px 0}
+  .badge-card{flex-direction:column;align-items:flex-start}
+  button[type=submit]{width:100%}
 }
 </style>
 </head>
@@ -539,9 +254,7 @@ footer div+div{
 <body>
 
 <header>
-
   <div class="container header">
-
     <div class="brand">
       <small>CNO IV · Seguridad Informática</small>
       <strong>Aaron Emanuel González Díaz (Aaron5321)</strong>
@@ -549,563 +262,296 @@ footer div+div{
     </div>
 
     <nav aria-label="Navegación principal">
-
       <ul>
-
-        <li>
-          <a href="#inicio">Inicio</a>
-        
-
-        <!-- MENU PARCIALES -->
+        <li><a href="#inicio" aria-current="page">Inicio</a></li>
         <li class="dropdown">
-
-          <a href="#">Portafolio</a>
-
+          <a href="#portafolio">Portafolio</a>
           <ul class="dropdown-menu">
-
-            <li>
-              <a href="P1/Parcial1.html">Parcial I</a>
-            </li>
-
-            <li>
-              <a href="P2/Parcial2.html">Parcial II</a>
-            </li>
-
-            <li>
-              <a href="P3/Parcial3.html">Parcial III</a>
-            </li>
-
+            <li><a href="P1/Parcial1.html">Parcial I</a></li>
+            <li><a href="P2/Parcial2.html">Parcial II</a></li>
+            <li><a href="P3/Parcial3.html">Parcial III</a></li>
           </ul>
-
         </li>
-        <li>
-          <a href="Laboratorios/Road_To_Fame/road-to-fame.html">Laboratorios</a>
-        </li>
-
-        <!-- MENU INSIGNIAS -->
+        <li><a href="Laboratorios/Road_To_Fame/road-to-fame.html">Laboratorios</a></li>
         <li class="dropdown">
-
           <a href="#insignias">Formación</a>
-
           <ul class="dropdown-menu">
-
-            <li>
-              <a href="#insignias">Insignias</a>
-            </li>
-
-            <li>
-              <a href="#certificaciones">Certificaciones</a>
-            </li>
-
+            <li><a href="#insignias">Insignias</a></li>
+            <li><a href="#certificaciones">Certificaciones</a></li>
           </ul>
-
         </li>
-
-        <li>
-          <a href="#contacto">Contacto</a>
-        </li>
-
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
-
     </nav>
-
   </div>
-
 </header>
-
 
 <main>
 
-  <!-- =========================
-       INICIO
-  ========================== -->
-
+  <!-- INICIO -->
   <section id="inicio" class="hero">
-
-    <div class="container">
-
-      <small>Portafolio académico</small>
-
-      <h1>
-        Seguridad informática
-        <span>documentada.</span>
-      </h1>
-
-      <p>
-        Espacio digital destinado a organizar y presentar las evidencias
-        académicas desarrolladas durante la asignatura
-        <strong>CNO IV – Seguridad Informática</strong>, mostrando el proceso
-        de aprendizaje, las actividades realizadas y los conocimientos
-        adquiridos durante el curso.
-      </p>
-
+    <div class="container hero-grid">
+      <div>
+        <small>Portafolio académico</small>
+        <h1>Seguridad informática <span>documentada.</span></h1>
+        <p>
+          Espacio digital destinado a organizar y presentar las evidencias
+          académicas desarrolladas durante la asignatura
+          <strong>CNO IV – Seguridad Informática</strong>, mostrando el proceso
+          de aprendizaje, las actividades realizadas y los conocimientos
+          adquiridos durante el curso.
+        </p>
+        <div class="buttons">
+          <a href="#portafolio" class="button button-primary">Explorar el portafolio</a>
+          <a href="Laboratorios/Road_To_Fame/road-to-fame.html" class="button button-secondary">Ver laboratorios</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>aaron5321@upslp: ~</span></div>
+        <div class="term-body">
+          <div><span class="p">$</span> whoami</div>
+          <div>aaron5321 · Aaron Emanuel González Díaz</div>
+          <div><span class="p">$</span> cat curso.txt</div>
+          <div>CNO IV – Seguridad Informática</div>
+          <div><span class="p">$</span> ls portafolio/</div>
+          <div>parcial_I/ &nbsp;parcial_II/ &nbsp;parcial_III/ &nbsp;laboratorios/</div>
+          <div class="c"># 3 parciales · 3 proyectos · 6 laboratorios</div>
+          <div><span class="p">$</span> <span class="cursor"></span></div>
+        </div>
+      </div>
     </div>
-
   </section>
 
-
-  <!-- =========================
-       PRESENTACION
-  ========================== -->
-
-  <section id="presentacion" class="section personal-section">
-
+  <!-- ACCESO RAPIDO -->
+  <section id="portafolio" class="section">
     <div class="container">
-
-      <div class="heading">
-
-        <small>01 · Presentación</small>
-
-        <h2>Propósito del portafolio</h2>
-
-        <p>
-          Una recopilación ordenada del proceso de aprendizaje.
-        </p>
-
+      <div class="sec-head">
+        <small>Portafolio</small>
+        <h2>Evidencias por parcial</h2>
+        <p>Accede directamente a las actividades, proyectos y laboratorios del curso.</p>
       </div>
+      <div class="quick">
+        <a href="P1/Parcial1.html" class="qcard">
+          <span class="qn">Parcial I</span>
+          <h3>Ciberataques y pentesting</h3>
+          <p>Análisis de un ciberataque real, phishing controlado y walkthrough de SNAKEOIL.</p>
+          <span class="go">Ver parcial →</span>
+        </a>
+        <a href="P2/Parcial2.html" class="qcard">
+          <span class="qn">Parcial II</span>
+          <h3>Seguridad web y gobernanza</h3>
+          <p>Laboratorios de File Path Traversal, infografía y proyecto ISO/IEC 27001.</p>
+          <span class="go">Ver parcial →</span>
+        </a>
+        <a href="P3/Parcial3.html" class="qcard">
+          <span class="qn">Parcial III</span>
+          <h3>Informática forense</h3>
+          <p>Metadatos, adquisición forense, memoria RAM, Autopsy y respuesta en vivo.</p>
+          <span class="go">Ver parcial →</span>
+        </a>
+        <a href="Laboratorios/Road_To_Fame/road-to-fame.html" class="qcard">
+          <span class="qn">Laboratorios</span>
+          <h3>Road to Hall of Fame</h3>
+          <p>Ruta de seis laboratorios de PortSwigger resueltos y documentados.</p>
+          <span class="go">Ver ruta →</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-
-      <div class="academic-grid">
-
-        <article class="academic-card">
-
+  <!-- PRESENTACION -->
+  <section id="presentacion" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <small>01 · Presentación</small>
+        <h2>Propósito del portafolio</h2>
+        <p>Una recopilación ordenada del proceso de aprendizaje.</p>
+      </div>
+      <div class="grid-2">
+        <article class="box">
+          <div class="icon">01</div>
           <h3>Propósito académico</h3>
-
           <p>
             Este portafolio tiene como propósito documentar, organizar y
             presentar las evidencias generadas durante la asignatura,
             permitiendo observar de manera clara el desarrollo progresivo
             de las competencias adquiridas a lo largo del curso.
           </p>
-
         </article>
-
-
-        <article class="academic-card">
-
+        <article class="box">
+          <div class="icon">02</div>
           <h3>Enfoque del curso</h3>
-
           <p>
             La asignatura se enfoca en el estudio de la seguridad informática,
             análisis de vulnerabilidades, pruebas de penetración,
             ciberseguridad, protección de sistemas y procesos de
             investigación relacionados con la seguridad de la información.
           </p>
-
         </article>
-
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =========================
-       PERFIL
-  ========================== -->
-
+  <!-- PERFIL -->
   <section id="perfil" class="section">
-
     <div class="container">
-
-      <div class="heading">
-
+      <div class="sec-head">
         <small>02 · Perfil</small>
-
         <h2>Perfil del estudiante</h2>
-
-        <p>
-          Información académica e intereses profesionales.
-        </p>
-
+        <p>Información académica e intereses profesionales.</p>
       </div>
-
-
-      <div class="personal-grid">
-
-        <article class="personal-main">
-
+      <div class="profile">
+        <article class="box profile-main">
+          <div class="avatar">AG</div>
           <h3>Aaron Emanuel González Díaz</h3>
-
           <p>
             Soy estudiante de
             <strong>9.º semestre de Ingeniería en Tecnologías de la Información</strong>
             en la Universidad Politécnica de San Luis Potosí.
           </p>
-
-          <br>
-
           <p>
             Mi interés académico y profesional se encuentra principalmente
             relacionado con la tecnología, las redes, la seguridad informática
             y la ciberseguridad. Este portafolio representa parte del trabajo
             y aprendizaje desarrollado durante mi formación universitaria.
           </p>
-
         </article>
-
-
-        <div class="personal-side">
-
-          <article class="personal-item">
-
+        <div class="side">
+          <article class="item">
             <small>Información académica</small>
-
             <h3>Ingeniería en Tecnologías de la Información</h3>
-
-            <p>
-              9.º semestre · Universidad Politécnica de San Luis Potosí
-            </p>
-
+            <p>9.º semestre · Universidad Politécnica de San Luis Potosí</p>
           </article>
-
-
-          <article class="personal-item">
-
+          <article class="item">
             <small>Identificación</small>
-
             <h3>Matrícula 182447</h3>
-
-            <p>
-              Alias académico: Aaron5321
-            </p>
-
+            <p>Alias académico: Aaron5321</p>
           </article>
-
-
-          <article class="personal-item">
-
+          <article class="item">
             <small>Intereses</small>
-
             <h3>Ciberseguridad y tecnología</h3>
-
-            <p>
-              Seguridad informática · Pentesting · Redes · Vulnerabilidades
-            </p>
-
+            <p>Seguridad informática · Pentesting · Redes · Vulnerabilidades</p>
           </article>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =========================
-       INFORMACION TECNICA
-  ========================== -->
-
+  <!-- INFORMACION TECNICA -->
   <section id="tecnica" class="section">
-
     <div class="container">
-
-      <div class="heading">
-
+      <div class="sec-head">
         <small>03 · Información técnica</small>
-
         <h2>Tecnologías utilizadas</h2>
-
-        <p>
-          Base técnica del desarrollo y publicación del sitio.
-        </p>
-
+        <p>Base técnica del desarrollo y publicación del sitio.</p>
       </div>
-
-
-      <div class="card info">
-
-        <div class="row">
-          <span>Lenguajes</span>
-          <span>HTML5 · CSS3 · JavaScript</span>
-        </div>
-
-        <div class="row">
-          <span>Diseño</span>
-          <span>CSS responsivo</span>
-        </div>
-
-        <div class="row">
-          <span>Publicación</span>
-          <span>GitHub Pages</span>
-        </div>
-
-        <div class="row">
-          <span>Control de versiones</span>
-          <span>Git · GitHub</span>
-        </div>
-
-        <div class="row">
-          <span>Formulario</span>
-          <span>Web3Forms con respuesta automática</span>
-        </div>
-
-        <div class="row">
-          <span>Seguridad</span>
-          <span>HTTPS / SSL</span>
-        </div>
-
+      <div class="tech">
+        <div class="tile"><small>Lenguajes</small><strong>HTML5 · CSS3 · JavaScript</strong></div>
+        <div class="tile"><small>Diseño</small><strong>CSS responsivo</strong></div>
+        <div class="tile"><small>Publicación</small><strong>GitHub Pages</strong></div>
+        <div class="tile"><small>Control de versiones</small><strong>Git · GitHub</strong></div>
+        <div class="tile"><small>Formulario</small><strong>Web3Forms con respuesta automática</strong></div>
+        <div class="tile"><small>Seguridad</small><strong>HTTPS / SSL</strong></div>
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =========================
-       INSIGNIAS
-  ========================== -->
-
+  <!-- INSIGNIAS -->
   <section id="insignias" class="section">
-
     <div class="container">
-
-      <div class="heading">
-
+      <div class="sec-head">
         <small>04 · Formación complementaria</small>
-
         <h2>Insignias y Certificaciones</h2>
-
-        <p>
-          Cursos y acreditaciones extracurriculares en ciberseguridad.
-        </p>
-
+        <p>Cursos y acreditaciones extracurriculares en ciberseguridad.</p>
       </div>
-
-
-      <div class="badges-grid">
-
-        <article class="badge-card">
-
-          <div class="badge-icon">
-            CIS
-          </div>
-
-          <div>
-
-            <h3>Fundamentos de Ciberseguridad</h3>
-
-            <p>
-              Cisco Networking Academy · Completado
-            </p>
-
-          </div>
-
-        </article>
-
-
-        
-
-      </div>
-
+      <article class="badge-card">
+        <div class="badge-icon">CIS</div>
+        <div>
+          <h3>Fundamentos de Ciberseguridad</h3>
+          <p>Cisco Networking Academy · Completado</p>
+          <span class="done">✓ Completado</span>
+        </div>
+      </article>
     </div>
-
   </section>
 
-
-  <!-- =========================
-       CERTIFICACIONES
-  ========================== -->
-
+  <!-- CERTIFICACIONES -->
   <section id="certificaciones" class="section">
-
     <div class="container">
-
-      <div class="heading">
-
+      <div class="sec-head">
         <small>05 · Certificaciones</small>
-
         <h2>Formación adicional</h2>
-
-        <p>
-          Espacio destinado a futuras certificaciones y acreditaciones.
-        </p>
-
+        <p>Espacio destinado a futuras certificaciones y acreditaciones.</p>
       </div>
-
-
-      <div class="card">
-
+      <div class="soon">
         <h3>Certificaciones en construcción</h3>
-
         <p>
           Próximamente se incorporarán nuevas certificaciones y acreditaciones
           obtenidas durante la formación académica y profesional.
         </p>
-
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =========================
-       CONTACTO
-  ========================== -->
-
+  <!-- CONTACTO -->
   <section id="contacto" class="section">
-
     <div class="container">
-
-      <div class="heading">
-
+      <div class="sec-head">
         <small>06 · Contacto</small>
-
         <h2>Contacto</h2>
-
-        <p>
-          Formulario para consultas relacionadas con el portafolio.
-        </p>
-
+        <p>Formulario para consultas relacionadas con el portafolio.</p>
       </div>
-
-
       <div class="contact">
-
-        <article class="card">
-
+        <article class="box">
+          <div class="icon">@</div>
           <h3>Comunicación</h3>
-
           <p>
             Utiliza este formulario para enviar consultas,
             comentarios o mensajes relacionados con la documentación
             presentada en este sitio. Cuenta con respuesta automática
             al remitente.
           </p>
-
+          <ul>
+            <li>Consultas sobre las actividades</li>
+            <li>Comentarios sobre la documentación</li>
+            <li>Respuesta automática al enviar</li>
+          </ul>
         </article>
-
-
-        <div class="card">
-
-          <form
-            action="https://api.web3forms.com/submit"
-            method="POST"
-          >
-
-            <input
-              type="hidden"
-              name="access_key"
-              value="b2c508c3-c393-4308-bcb3-f9ca529546b3"
-            >
-
-            <input
-              type="hidden"
-              name="subject"
-              value="Mensaje desde el portafolio de Aaron5321"
-            >
-
-            <input
-              type="hidden"
-              name="from_name"
-              value="Portafolio CNO IV"
-            >
-
-            <input
-              type="hidden"
-              name="autoresponse"
-              value="Hola, gracias por contactarme. He recibido tu mensaje a través del Portafolio de Seguridad Informática. Me pondré en contacto contigo a la brevedad. Saludos, Aaron Emanuel (Aaron5321)."
-            >
-
-
+        <div class="box">
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="b2c508c3-c393-4308-bcb3-f9ca529546b3">
+            <input type="hidden" name="subject" value="Mensaje desde el portafolio de Aaron5321">
+            <input type="hidden" name="from_name" value="Portafolio CNO IV">
+            <input type="hidden" name="autoresponse" value="Hola, gracias por contactarme. He recibido tu mensaje a través del Portafolio de Seguridad Informática. Me pondré en contacto contigo a la brevedad. Saludos, Aaron Emanuel (Aaron5321).">
             <div>
-
-              <label for="name">
-                Nombre completo
-              </label>
-
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-              >
-
+              <label for="name">Nombre completo</label>
+              <input id="name" name="name" type="text" required>
             </div>
-
-
             <div>
-
-              <label for="email">
-                Correo electrónico
-              </label>
-
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-              >
-
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" required>
             </div>
-
-
             <div>
-
-              <label for="message">
-                Mensaje
-              </label>
-
-              <textarea
-                id="message"
-                name="message"
-                required
-              ></textarea>
-
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" required></textarea>
             </div>
-
-
-            <button type="submit">
-              Enviar mensaje
-            </button>
-
+            <button type="submit">Enviar mensaje</button>
           </form>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
 
 </main>
 
-
-<!-- =========================
-     FOOTER
-========================== -->
-
 <footer>
-
   <div class="container">
-
-    <div>
-      CNO IV · Seguridad Informática
-    </div>
-
-    <div>
-      Universidad Politécnica de San Luis Potosí
-    </div>
-
-    <div>
-      Aaron Emanuel González Díaz (Aaron5321) · Matrícula 182447
-    </div>
-
-    <div>
-      Docente: Mtro. Servando López Contreras
-    </div>
-
-    <div>
-      © 2026 · Portafolio académico · HTTPS / SSL
-    </div>
-
+    <div>CNO IV · Seguridad Informática</div>
+    <div>Universidad Politécnica de San Luis Potosí</div>
+    <div>Aaron Emanuel González Díaz (Aaron5321) · Matrícula 182447</div>
+    <div>Docente: Mtro. Servando López Contreras</div>
+    <div>© 2026 · Portafolio académico · HTTPS / SSL</div>
   </div>
-
 </footer>
 
 </body>
