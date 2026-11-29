@@ -1,392 +1,459 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Actividad 06 - Road to Hall of Fame</title>
- 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
- 
-  <link rel="stylesheet" href="road-to-fame.css">
- 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Road to Hall of Fame - ruta de laboratorios de File Path Traversal de PortSwigger documentados por Aaron Emanuel González Díaz.">
+<meta name="author" content="Aaron Emanuel González Díaz">
+<title>Road to Hall of Fame | CNO IV - Seguridad Informática</title>
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --card:#111720;
+  --card-2:#0d1219;
+  --line:#202934;
+  --line-2:#33404d;
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+  --green:#4ade80;
+  --green-2:#86efac;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+.container{width:min(92%,1050px);margin:auto}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:20;
+  border-bottom:1px solid var(--line);
+  background:rgba(11,15,20,.92);
+  backdrop-filter:blur(8px);
+}
+.header{
+  min-height:80px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.brand small{display:block;color:var(--green);font:600 .68rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.brand strong{display:block;font-size:.95rem}
+.brand span{display:block;color:var(--muted);font-size:.7rem}
+
+nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;justify-content:flex-end}
+nav li{position:relative}
+nav a{display:block;padding:7px 10px;color:var(--muted);font-size:.75rem;border-radius:6px;transition:.2s}
+nav a:hover,nav a[aria-current="page"]{color:var(--text);background:#161d27}
+.dropdown > a::after{content:" ▾";color:var(--green);font-size:.65rem}
+.dropdown-menu{
+  position:absolute;top:100%;right:0;min-width:170px;padding:7px;margin-top:5px;
+  background:#111720;border:1px solid var(--line);border-radius:9px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-5px);transition:.2s;
+}
+.dropdown-menu li{width:100%}
+.dropdown-menu a{padding:9px 11px;white-space:nowrap}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* HERO */
+main{padding:70px 0 80px}
+.heading{margin-bottom:34px}
+.heading small,.section-label{color:var(--green);font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.heading h1{margin:8px 0 12px;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.1}
+.heading h1 span{color:var(--green)}
+.heading p{max-width:720px;color:var(--muted);font-size:.95rem}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 46px}
+.stat{padding:16px 18px;background:var(--card-2);border:1px solid var(--line);border-radius:10px}
+.stat strong{display:block;font-size:1.5rem;line-height:1.2;color:var(--text)}
+.stat span{color:var(--muted);font-size:.75rem}
+
+.section-label{display:block;margin-bottom:14px}
+
+/* TARJETAS */
+.project,.activity{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition:border-color .2s,transform .2s;
+}
+.project:hover,.activity:hover{border-color:var(--line-2);transform:translateY(-2px)}
+
+.project{
+  padding:32px;margin-bottom:46px;overflow:hidden;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(74,222,128,.10),transparent 45%),
+    var(--card);
+  border-color:#2b4636;
+}
+.project::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);
+}
+
+.badge{
+  display:inline-block;padding:4px 9px;margin-bottom:14px;
+  border:1px solid #31543d;border-radius:6px;
+  color:var(--green);font:600 .65rem monospace;text-transform:uppercase;letter-spacing:.06em;
+}
+.project h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin-bottom:10px}
+.project p{max-width:720px;color:var(--muted);font-size:.9rem}
+
+.activities{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.activity{padding:26px;display:flex;flex-direction:column}
+.activity-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.num{
+  width:54px;height:54px;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#161d27;border:1px solid var(--line);border-radius:10px;
+  color:var(--green);font:700 1.05rem monospace;line-height:1;
+}
+.num small{font:600 .55rem monospace;color:var(--muted);margin-bottom:3px;letter-spacing:.06em}
+.activity h3{font-size:1.08rem;line-height:1.3}
+.activity p{color:var(--muted);font-size:.85rem;flex-grow:1}
+.activities .activity:last-child:nth-child(odd){grid-column:1/-1}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;color:#cbd5e1;font-size:.68rem}
+
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.button{display:inline-block;padding:10px 16px;border-radius:8px;font-size:.78rem;font-weight:700;transition:.2s}
+.button-primary{background:var(--green);color:#08110b}
+.button-primary:hover{background:var(--green-2)}
+.button-secondary{background:#161d27;border:1px solid var(--line);color:var(--text)}
+.button-secondary:hover{border-color:var(--line-2)}
+
+.back{margin-top:40px}
+.back a{display:inline-block;padding:11px 18px;background:#161d27;border:1px solid var(--line);color:var(--text);border-radius:8px;font-weight:700;font-size:.82rem;transition:.2s}
+.back a:hover{border-color:var(--green);color:var(--green)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.72rem}
+footer div+div{margin-top:4px}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  header{position:static}
+  .header{flex-direction:column;align-items:flex-start;padding:15px 0}
+  nav ul{justify-content:flex-start}
+  main{padding:46px 0 60px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:1.2rem}
+  .activities{grid-template-columns:1fr}
+  .project{padding:24px}
+  .activity{padding:22px}
+  .buttons{flex-direction:column}
+  .button{width:100%;text-align:center}
+}
+
+/* ROAD TO HALL OF FAME */
+.heading h1 .trophy{display:inline-block;margin-left:6px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-bottom:22px}
+.panel{padding:26px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.panel h2{font-size:1.02rem;margin-bottom:10px}
+.panel p{color:var(--muted);font-size:.86rem}
+.panel p+p{margin-top:10px}
+.panel ul{list-style:none;display:grid;gap:10px}
+.panel li{position:relative;padding-left:18px;color:var(--muted);font-size:.86rem}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--green)}
+.panel strong{color:var(--text)}
+.doc{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;margin-bottom:56px;background:var(--card-2);border:1px dashed #2b4636;border-radius:12px}
+.doc small{display:block;color:var(--green);font:600 .62rem monospace;text-transform:uppercase;letter-spacing:.08em}
+.doc strong{font-size:.95rem}
+.road-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.road-head h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;margin-top:6px}
+.road-head h2 span{color:var(--green)}
+.road-head p{color:var(--muted);font-size:.88rem;margin-top:6px;max-width:560px}
+.progress{min-width:220px}
+.progress strong{display:block;font:700 1.4rem monospace;color:var(--green)}
+.progress span{color:var(--muted);font-size:.75rem}
+.bar{height:6px;margin-top:8px;background:#161d27;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22c55e,var(--green-2))}
+.road{position:relative;padding-left:64px}
+.road::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green),#1f3a2a)}
+.stage{position:relative;margin-bottom:22px}
+.node{position:absolute;left:-64px;top:22px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:2px solid var(--green);border-radius:50%;color:var(--green);font:700 .95rem monospace;box-shadow:0 0 0 6px var(--bg),0 0 18px rgba(74,222,128,.25)}
+.lab{padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.lab:hover{border-color:var(--line-2);transform:translateX(3px)}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill{padding:3px 9px;border:1px solid #31543d;border-radius:6px;color:var(--green);font:600 .62rem monospace;text-transform:uppercase;letter-spacing:.06em}
+.act{color:var(--muted);font:600 .68rem monospace}
+.lab h3{font-size:1.08rem;line-height:1.3;margin-bottom:6px}
+.lab p{color:var(--muted);font-size:.86rem}
+.lab code{font:600 .8rem monospace;color:var(--green-2);background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+details.preview{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--card-2)}
+details.preview summary{cursor:pointer;padding:10px 14px;color:var(--muted);font:600 .7rem monospace;text-transform:uppercase;letter-spacing:.06em;list-style:none}
+details.preview summary::-webkit-details-marker{display:none}
+details.preview summary::before{content:"▸ ";color:var(--green)}
+details.preview[open] summary::before{content:"▾ "}
+details.preview iframe{display:block;width:100%;height:520px;border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;background:#080b0f}
+.finish{position:relative;margin-top:6px}
+.finish .node{border-color:#facc15;color:#facc15;box-shadow:0 0 0 6px var(--bg),0 0 22px rgba(250,204,21,.35);font-size:1.2rem}
+.finish .lab{border-color:#4a4020;background:radial-gradient(circle at 100% 0%,rgba(250,204,21,.10),transparent 50%),var(--card)}
+.finish h3{color:#fde68a}
+@media(max-width:760px){
+  .about{grid-template-columns:1fr}
+  .road{padding-left:52px}
+  .road::before{left:17px}
+  .node{left:-52px;width:36px;height:36px;font-size:.75rem}
+  details.preview iframe{height:420px}
+}
+</style>
 </head>
+
 <body>
-<header style="position:sticky;top:0;z-index:100;background:rgba(11,15,23,.95);border-bottom:1px solid #1d2636;backdrop-filter:blur(10px);padding:15px 20px;margin:-40px -20px 20px">
-  <div style="width:min(92%,1050px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px">
-    <div style="display:flex;flex-direction:column;gap:2px">
-      <small style="color:#22c55e;font:600 .68rem monospace;text-transform:uppercase;letter-spacing:.08em">CNO IV · Seguridad Informatica</small>
-      <strong style="font-size:.95rem">Aaron Emanuel Gonzalez Diaz (Aaron5321)</strong>
-      <span style="color:#94a3b8;font-size:.7rem">Matricula 182447 · 9 Semestre · ITI</span>
+
+<header>
+  <div class="container header">
+    <div class="brand">
+      <small>CNO IV · Seguridad Informática</small>
+      <strong>Aaron Emanuel González Díaz (Aaron5321)</strong>
+      <span>Matrícula 182447 · 9.º Semestre · ITI</span>
     </div>
-    <nav>
-      <ul style="display:flex;gap:4px;list-style:none;flex-wrap:wrap;justify-content:flex-end">
-        <li><a href="../../index.html" style="display:block;padding:7px 10px;color:#94a3b8;font-size:.75rem;border-radius:6px;text-decoration:none">Inicio</a></li>
-        <li><a href="../../P1/Parcial1.html" style="display:block;padding:7px 10px;color:#94a3b8;font-size:.75rem;border-radius:6px;text-decoration:none">Parcial I</a></li>
-        <li><a href="../../P2/Parcial2.html" style="display:block;padding:7px 10px;color:#94a3b8;font-size:.75rem;border-radius:6px;text-decoration:none">Parcial II</a></li>
-        <li><a href="../../P3/Parcial3.html" style="display:block;padding:7px 10px;color:#94a3b8;font-size:.75rem;border-radius:6px;text-decoration:none">Parcial III</a></li>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="../../index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#">Portafolio</a>
+          <ul class="dropdown-menu">
+            <li><a href="../../P1/Parcial1.html">Parcial I</a></li>
+            <li><a href="../../P2/Parcial2.html">Parcial II</a></li>
+            <li><a href="../../P3/Parcial3.html">Parcial III</a></li>
+          </ul>
+        </li>
+        <li><a href="road-to-fame.html" aria-current="page">Laboratorios</a></li>
+        <li class="dropdown">
+          <a href="../../index.html#insignias">Formación</a>
+          <ul class="dropdown-menu">
+            <li><a href="../../index.html#insignias">Insignias</a></li>
+            <li><a href="../../index.html#certificaciones">Certificaciones</a></li>
+          </ul>
+        </li>
+        <li><a href="../../index.html#contacto">Contacto</a></li>
       </ul>
     </nav>
   </div>
 </header>
- 
-<main class="container">
- 
-  <!-- ENCABEZADO -->
-  <header class="header">
-    <div class="top-tag">UNIVERSIDAD POLITÉCNICA DE SAN LUIS POTOSÍ</div>
- 
-    <h1>ROAD TO HALL OF FAME</h1>
- 
-    <p class="subtitle">Actividad 06 · Fundamentos de Ciberseguridad</p>
- 
-    <div class="meta-grid">
-      <div class="meta-card">
-        <span>ACTIVIDAD</span>
-        <strong>Actividad 06</strong>
-      </div>
-      <div class="meta-card">
-        <span>ALUMNO</span>
-        <strong>Aaron Emanuel González Díaz (182447)</strong>
-      </div>
-      <div class="meta-card">
-        <span>ASIGNATURA</span>
-        <strong>Fundamentos de Ciberseguridad</strong>
-      </div>
-      <div class="meta-card">
-        <span>DURACIÓN</span>
-        <strong>07 horas y 30 minutos</strong>
-      </div>
+
+<main>
+  <div class="container">
+
+    <div class="heading">
+      <small>Laboratorios · Actividad 06</small>
+      <h1>Road to <span>Hall of Fame</span><span class="trophy">🏆</span></h1>
+      <p>
+        Ruta de laboratorios de seguridad web de PortSwigger Web Security Academy dedicada a la
+        vulnerabilidad File Path Traversal: desde el caso más simple hasta técnicas de evasión de filtros.
+      </p>
     </div>
-  </header>
- 
-  <!-- INFORMACIÓN DE LA ACTIVIDAD -->
-  <section class="section">
-    <h2 class="section-title"><span>1.</span> Objetivo de la Actividad</h2>
-    <p>
-      Diseñar e integrar en el Portafolio Digital un nuevo módulo web
-      denominado <strong>ROAD TO HALL OF FAME</strong>, que estructure
-      y presente de forma visual, organizada y profesional los
-      laboratorios de seguridad informática, incorporando evidencias
-      técnicas, navegación funcional y un botón de descarga del
-      documento completo.
-    </p>
-    <p>
-      El desarrollo busca demostrar competencias en documentación
-      técnica, desarrollo web y presentación profesional de resultados
-      en el área de seguridad informática.
-    </p>
-  </section>
- 
-  <section class="section">
-    <h2 class="section-title"><span>2.</span> Objetivos Específicos</h2>
-    <ul>
-      <li>
-        <strong>Estructurar e implementar</strong> dentro del
-        Portafolio Digital un nuevo apartado de navegación denominado
-        ROAD TO HALL OF FAME, asegurando coherencia arquitectónica,
-        usabilidad y correcta funcionalidad de los enlaces.
-      </li>
-      <li>
-        <strong>Organizar y presentar</strong> los laboratorios
-        mediante título, descripción técnica, imagen y evidencia,
-        garantizando fidelidad al contenido original y claridad en
-        la documentación.
-      </li>
-    </ul>
-  </section>
- 
-  <section class="section">
-    <h2 class="section-title"><span>3.</span> Descripción de la Actividad</h2>
-    <p>
-      La actividad consiste en incorporar al Portafolio Digital un
-      módulo visual con enfoque de <strong>roadmap</strong> o ruta de
-      progreso. En él se integran los laboratorios de seguridad
-      informática de manera numerada y organizada, permitiendo consultar
-      la documentación y evidencias correspondientes a cada etapa.
-    </p>
-    <p>
-      La sección también incorpora un mecanismo de descarga del
-      documento completo en formato PDF, manteniendo una presentación
-      coherente con el resto del Portafolio Digital y aplicando buenas
-      prácticas de diseño y navegación web.
-    </p>
-  </section>
- 
-  <!-- DOCUMENTO COMPLETO -->
-  <div class="document-action">
-    <div>
-      <span>DOCUMENTACIÓN</span>
-      <strong>Documento completo de la actividad</strong>
+
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>Laboratorios</span></div>
+      <div class="stat"><strong>Apprentice</strong><span>Nivel PortSwigger</span></div>
+      <div class="stat"><strong>7 h 30 min</strong><span>Duración</span></div>
     </div>
-    <a href="Act06-182447.pdf" class="btn btn-primary" download>
-      <i class="fa-solid fa-file-arrow-down"></i>
-      Descargar PDF
-    </a>
-  </div>
- 
-  <!-- ROADMAP -->
-  <section class="roadmap-section">
-    <div class="roadmap-heading">
-      <div>
-        <span class="top-tag">SECURITY LABS</span>
-        <h2>ROAD TO <span>HALL OF FAME</span></h2>
+
+    <span class="section-label">Sobre la actividad</span>
+    <div class="about">
+      <div class="panel">
+        <h2>Objetivo</h2>
         <p>
-          Ruta de laboratorios de seguridad informática.
-          Selecciona una etapa disponible para consultar su contenido.
+          Diseñar e integrar en el portafolio digital el módulo <strong>Road to Hall of Fame</strong>,
+          que presenta de forma visual, organizada y profesional los laboratorios de seguridad
+          informática, con evidencias técnicas, navegación funcional y descarga del documento completo.
+        </p>
+        <p>
+          La actividad demuestra competencias en documentación técnica, desarrollo web y presentación
+          profesional de resultados en seguridad informática.
         </p>
       </div>
-      <div class="progress-info">
-        <strong>01 / 06</strong>
-        <span>Laboratorios disponibles</span>
+      <div class="panel">
+        <h2>Objetivos específicos</h2>
+        <ul>
+          <li><strong>Estructurar e implementar</strong> un nuevo apartado de navegación con coherencia, usabilidad y enlaces funcionales.</li>
+          <li><strong>Organizar y presentar</strong> cada laboratorio con título, descripción técnica y evidencia, fiel al contenido original.</li>
+          <li><strong>Mostrar el progreso</strong> como una ruta numerada, con acceso a la documentación de cada etapa.</li>
+        </ul>
       </div>
     </div>
- 
-    <div class="road">
- 
-      <!-- 01 -->
-      <article class="stage left available">
-        <div class="point">
-          <span>01</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File Path Traversal, Simple Case</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 01</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_1/Act07-182447.pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_1/Act07-182447.pdf"
-              title="Vista previa del PDF del Laboratorio 01"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_1/P2Act07.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
- 
-      <!-- 02 -->
-      <article class="stage right available">
-        <div class="point">
-          <span>02</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File path traversal, traversal sequences blocked with absolute path bypass</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 02</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_2/Act08-182447.pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_2/Act08-182447.pdf"
-              title="Vista previa del PDF del Laboratorio 02"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_2/P2Act08_AbsolutePathBypass.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
-        </div>
-      </article>
- 
-      <!-- 03 -->
-      <article class="stage left available">
-        <div class="point">
-          <span>03</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File Path Traversal, Traversal Sequences Stripped Non-Recursively</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 03</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_3/Lab_File_Path_Traversal_Non_Recursive_Bypass.pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_3/Lab_File_Path_Traversal_Non_Recursive_Bypass.pdf"
-              title="Vista previa del PDF del Laboratorio 03"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_3/P2Act09_NonRecursiveBypass.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
- 
-      <!-- 04 -->
-      <article class="stage right available">
-        <div class="point">
-          <span>04</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File Path Traversal, Traversal Sequences Stripped with 
-          Superfluous URL-Decode</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 04</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_4/Lab_File_Path_Traversal_Superfluous_URL_Decode.pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_4/Lab_File_Path_Traversal_Superfluous_URL_Decode.pdf"
-              title="Vista previa del PDF del Laboratorio 04"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_4/P2Act10_SuperfluousURLDecode.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
-        </div>
-      </article>
- 
-      <!-- 05 -->
-      <article class="stage left available">
-        <div class="point">
-          <span>05</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File Path Traversal, Validation of Start of Path</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 05</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_5/Lab_File_Path_Traversal_Validation_Start_Of_Path (1).pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_5/Lab_File_Path_Traversal_Validation_Start_Of_Path (1).pdf"
-              title="Vista previa del PDF del Laboratorio 05"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_5/P2Act11_ValidationStartOfPath.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </article>
- 
-      <!-- 06 -->
-      <article class="stage right available">
-        <div class="point">
-          <span>06</span>
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <div class="lab-card">
-          <span class="status available-status">DISPONIBLE · APPRENTICE</span>
-          <h3>File Path Traversal, Null Byte Bypass</h3>
-          <p>
-            Laboratorio enfocado en la identificación y explotación
-            básica de una vulnerabilidad de File Path Traversal.
-          </p>
-          <div class="pdf-box">
-            <div class="pdf-preview"><i class="fa-solid fa-file-pdf"></i></div>
-            <div class="pdf-info">
-              <strong>Laboratorio 06</strong>
-              <span>Documento PDF disponible</span>
-            </div>
-            <a href="Lab_6/Lab_File_Path_Traversal_Null_Byte_Bypass.pdf" download title="Descargar PDF">
-              <i class="fa-solid fa-download"></i>
-            </a>
-          </div>
-          <div class="pdf-viewer">
-            <span>VISTA PREVIA DEL DOCUMENTO</span>
-            <iframe
-              src="Lab_6/Lab_File_Path_Traversal_Null_Byte_Bypass.pdf"
-              title="Vista previa del PDF del Laboratorio 06"
-              loading="lazy">
-            </iframe>
-          </div>
-          <a href="Lab_6/P2Act12_NullByteBypass.html" class="lab-btn">
-            Entrar al laboratorio
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
-        </div>
-      </article>
- 
+
+    <div class="doc">
+      <div>
+        <small>Documentación</small>
+        <strong>Documento completo de la Actividad 06</strong>
+      </div>
+      <a href="Act06-182447.pdf" target="_blank" rel="noopener" class="button button-primary">Ver PDF</a>
     </div>
-  </section>
- 
-  <!-- PIE -->
-  <footer class="footer">
-    <span>ACTIVIDAD 06</span>
-    <span>·</span>
-    <span>ROAD TO HALL OF FAME</span>
-    <span>·</span>
-    <span>SEGURIDAD INFORMÁTICA</span>
-  </footer>
- 
+
+    <div class="road-head">
+      <div>
+        <span class="section-label" style="margin:0">Security labs · File Path Traversal</span>
+        <h2>La ruta al <span>Hall of Fame</span></h2>
+        <p>Cada etapa es un laboratorio resuelto. Entra para ver el desarrollo completo o abre el PDF.</p>
+      </div>
+      <div class="progress">
+        <strong>06 / 06</strong>
+        <span>Laboratorios completados</span>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="road">
+
+      <article class="stage">
+        <div class="node">01</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 07</span>
+          </div>
+          <h3>File Path Traversal, Simple Case</h3>
+          <p>Lectura de archivos del servidor mediante secuencias de recorrido <code>../</code> en un parámetro de archivo.</p>
+          <div class="buttons">
+            <a href="Lab_1/P2Act07.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_1/Act07-182447.pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_1/Act07-182447.pdf" title="Vista previa del PDF del laboratorio 01" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="node">02</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 08</span>
+          </div>
+          <h3>Traversal Sequences Blocked with Absolute Path Bypass</h3>
+          <p>Evasión del bloqueo de secuencias <code>../</code> usando directamente una ruta absoluta.</p>
+          <div class="buttons">
+            <a href="Lab_2/P2Act08_AbsolutePathBypass.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_2/Act08-182447.pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_2/Act08-182447.pdf" title="Vista previa del PDF del laboratorio 02" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="node">03</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 09</span>
+          </div>
+          <h3>Traversal Sequences Stripped Non-Recursively</h3>
+          <p>Evasión de un filtro que elimina <code>../</code> una sola vez usando secuencias anidadas.</p>
+          <div class="buttons">
+            <a href="Lab_3/P2Act09_NonRecursiveBypass.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_3/Lab_File_Path_Traversal_Non_Recursive_Bypass.pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_3/Lab_File_Path_Traversal_Non_Recursive_Bypass.pdf" title="Vista previa del PDF del laboratorio 03" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="node">04</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 10</span>
+          </div>
+          <h3>Traversal Sequences Stripped with Superfluous URL-Decode</h3>
+          <p>Evasión del filtro con doble codificación URL de las secuencias de recorrido.</p>
+          <div class="buttons">
+            <a href="Lab_4/P2Act10_SuperfluousURLDecode.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_4/Lab_File_Path_Traversal_Superfluous_URL_Decode.pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_4/Lab_File_Path_Traversal_Superfluous_URL_Decode.pdf" title="Vista previa del PDF del laboratorio 04" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="node">05</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 11</span>
+          </div>
+          <h3>Validation of Start of Path</h3>
+          <p>Evasión de una validación que exige que la ruta empiece en la carpeta esperada.</p>
+          <div class="buttons">
+            <a href="Lab_5/P2Act11_ValidationStartOfPath.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_5/Lab_File_Path_Traversal_Validation_Start_Of_Path%20(1).pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_5/Lab_File_Path_Traversal_Validation_Start_Of_Path%20(1).pdf" title="Vista previa del PDF del laboratorio 05" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="node">06</div>
+        <div class="lab">
+          <div class="lab-top">
+            <span class="pill">Completado · Apprentice</span>
+            <span class="act">Actividad 12</span>
+          </div>
+          <h3>Validation of File Extension with Null Byte Bypass</h3>
+          <p>Evasión de la validación de extensión de archivo usando un byte nulo.</p>
+          <div class="buttons">
+            <a href="Lab_6/P2Act12_NullByteBypass.html" class="button button-primary">Entrar al laboratorio</a>
+            <a href="Lab_6/Lab_File_Path_Traversal_Null_Byte_Bypass.pdf" target="_blank" rel="noopener" class="button button-secondary">PDF</a>
+          </div>
+          <details class="preview">
+            <summary>Vista previa del documento</summary>
+            <iframe src="Lab_6/Lab_File_Path_Traversal_Null_Byte_Bypass.pdf" title="Vista previa del PDF del laboratorio 06" loading="lazy"></iframe>
+          </details>
+        </div>
+      </article>
+
+      <article class="stage finish">
+        <div class="node">★</div>
+        <div class="lab">
+          <div class="lab-top"><span class="pill" style="color:#facc15;border-color:#5b4c16">Meta alcanzada</span></div>
+          <h3>Hall of Fame</h3>
+          <p>Los seis laboratorios de File Path Traversal están resueltos y documentados.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="back">
+      <a href="../../P2/Parcial2.html">← Regresar al Parcial II</a>
+    </div>
+
+  </div>
 </main>
+
+<footer>
+  <div class="container">
+    <div>CNO IV · Seguridad Informática</div>
+    <div>Universidad Politécnica de San Luis Potosí</div>
+    <div>Aaron Emanuel González Díaz (Aaron5321) · Matrícula 182447</div>
+    <div>Docente: Mtro. Servando López Contreras</div>
+    <div>© 2026 · Portafolio académico</div>
+  </div>
+</footer>
+
 </body>
 </html>
